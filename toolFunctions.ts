@@ -51,9 +51,7 @@ const readFunction = async (path: string, lineStart?: number, lineEnd?: number):
 const editFunction = async (
     path: string,
     content: string,
-    oldContent: string,
-    lineStart: number,
-    lineEnd: number
+    oldContent: string
 ): Promise<{content: string, error?: string}> => {
     const file = Bun.file(path);
     if (!await file.exists()) {
@@ -61,25 +59,23 @@ const editFunction = async (
     }
 
     const text = await file.text();
-    const lines = text.split("\n");
-    if (lineEnd > lines.length) {
+    const firstMatch = text.indexOf(oldContent);
+    if (firstMatch === -1) {
         return {
             content: "",
-            error: `lineEnd (${lineEnd}) exceeds the file's ${lines.length} lines`
+            error: "oldContent was not found in the file"
         };
     }
 
-    const selectedContent = lines.slice(lineStart, lineEnd).join("\n");
-    if (selectedContent !== oldContent) {
+    if (text.indexOf(oldContent, firstMatch + oldContent.length) !== -1) {
         return {
             content: "",
-            error: "The content in the requested line range does not match oldContent"
+            error: "oldContent occurs more than once in the file; provide a unique selection"
         };
     }
 
-    lines.splice(lineStart, lineEnd - lineStart, content);
-    await Bun.write(path, lines.join("\n"));
-    return { content: `Updated ${path} lines ${lineStart} through ${lineEnd}` };
+    await Bun.write(path, text.replace(oldContent, content));
+    return { content: `Updated ${path}` };
 };
 
 const dangerousCommandPatterns: Array<{ pattern: RegExp; reason: string }> = [
@@ -159,16 +155,8 @@ const edit: Tool= {
                     type: "string",
                     description: "The old content to replace in the file"
                 },
-                lineStart: {
-                    type: "number",
-                    description: "The starting line number to edit from (inclusive)"
-                },
-                lineEnd: {
-                    type: "number",
-                    description: "The ending line number to edit to (exclusive)"
-                }
             },
-            required: ["path", "content", "oldContent", "lineStart", "lineEnd"]
+            required: ["path", "content", "oldContent"]
         },
     }
 };

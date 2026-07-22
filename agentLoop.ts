@@ -78,8 +78,6 @@ async function processToolCall(toolName: string, argumentList: ToolCall["functio
                 const path = argumentList["path"];
                 const content = argumentList["content"];
                 const oldContent = argumentList["oldContent"];
-                const lineStart = argumentList["lineStart"];
-                const lineEnd = argumentList["lineEnd"];
 
                 if (typeof path !== "string" || path.trim() === "") {
                     return { name: toolName, content: "", error: "path must be a non-empty string" };
@@ -90,20 +88,7 @@ async function processToolCall(toolName: string, argumentList: ToolCall["functio
                 if (typeof oldContent !== "string") {
                     return { name: toolName, content: "", error: "oldContent must be a string" };
                 }
-                if (
-                    !Number.isInteger(lineStart) ||
-                    !Number.isInteger(lineEnd) ||
-                    lineStart < 0 ||
-                    lineEnd < lineStart
-                ) {
-                    return {
-                        name: toolName,
-                        content: "",
-                        error: "lineStart and lineEnd must be non-negative integers, with lineEnd greater than or equal to lineStart"
-                    };
-                }
-
-                const result = await editFunction(path, content, oldContent, lineStart, lineEnd);
+                const result = await editFunction(path, content, oldContent);
                 if (result.error) {
                     process.stdout.write(`Error in edit tool: ${result.error}\n`);
                 } else {
