@@ -1,7 +1,7 @@
 import type { ToolFunction , Tool} from "./types-mono";
 
 const read: Tool = {
-    type: "tool",
+    type: "function",
     function: {
         name: "read",
         description: "Reads the content of a file",
@@ -37,7 +37,7 @@ const readFunction = async (path: string, lineStart?: number, lineEnd?: number) 
 };
 
 const edit: Tool= {
-    type: "tool", 
+    type: "function", 
     function: {
         name: "edit",
         description: "Edits the content of a file",
@@ -71,7 +71,7 @@ const edit: Tool= {
 };
 
 const shell: Tool = {
-    type: "tool",
+    type: "function",
     function: {
         name: "shell",
         description: "Executes a shell command",

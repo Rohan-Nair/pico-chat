@@ -112,6 +112,8 @@ async function ollamaRun(config: AgentConfig): Promise<OllamaResponse> {
         body: JSON.stringify(config)
     });
     const data = await response.json();
+    console.log("data object:", data);
+    console.log(data.message?.content);
     return {
         content: data.content,
         toolCallsList: data.toolCalls || []
