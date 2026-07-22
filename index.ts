@@ -19,7 +19,7 @@ const main = async () => {
         model,
         messages,
         tools: [read, edit, shell],
-        stream: false,
+        stream: true,
         think: false,
     }
 
