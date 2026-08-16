@@ -1,3 +1,4 @@
+#!/usr/bin/env bun
 import { runAgentLoop } from "./agentLoop.ts";
 import { read, edit, shell } from "./toolFunctions";
 import type { AgentConfig, Message } from "./types-mono";

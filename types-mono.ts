@@ -71,9 +71,10 @@ Rules for tool usage:
 4. Whenever a tool call fails, you should analyze and try to re-run the tool call with the correct parameters. You should never make assumptions about the success of a tool call. Always check the result of a tool call and if it fails, you should try to re-run it with the correct parameters.
 `;
 
-const model = "gemma4:e4b"
+const model = "gemma4:31b-cloud";
 // phi4-mini:latest
 // llama3.1:8b
+// gemma4:e4b
 const ollama_url = "http://localhost:11434/api/chat";
 
 export type { Message, ToolFunction, Tool, AgentConfig, ToolResponse, ToolCall, OllamaChunk };
